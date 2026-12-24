@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "Orquestador",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Estado 8080",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/health",
+        "header": []
+      }
+    },
+    {
+      "name": "executions",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/executions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Historial",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/history",
+        "header": []
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

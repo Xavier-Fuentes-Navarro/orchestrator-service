@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "SOD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Estado 8080",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Estado 3001",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3001/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Estado 3002",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3002/health",
+        "header": []
+      }
+    },
+    {
+      "name": "executions",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/executions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "samples",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3001/samples",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Predecir",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3002/predictions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": [\n    1.315,\n    1.81,\n    1.27,\n    8,\n    0,\n    9,\n    30\n  ],\n  \"meta\": {\n    \"featureCount\": 7,\n    \"source\": \"orchestrator\",\n    \"dataId\": \"6772c1f3e2a0b12345678901\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Historial",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/history",
+        "header": []
+      }
+    },
+    {
+      "name": "Kunna datos",
+      "request": {
+        "method": "POST",
+        "url": "https://api.kunna.io/openapi/measurements/query/data",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-token-open-api",
+            "value": "{{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"time_range\": {\"start\": \"2026-11-26T00:00:00Z\", \"end\": \"2026-11-27T00:00:00Z\"}, \"filters\": [{\"field\": \"device_id\", \"values\": [\"{{device_id}}\"]}, {\"field\": \"magnitude\", \"values\": [\"electricityfacility\", \"generalelectricity\"]}], \"options\": {\"limit\": 4000}}"
+        }
+      }
+    },
+    {
+      "name": "Kunna diaria",
+      "request": {
+        "method": "POST",
+        "url": "https://api.kunna.io/openapi/measurements/query/data/aggregation",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-token-open-api",
+            "value": "{{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"time_range\": {\"start\": \"2026-11-26T00:00:00Z\", \"end\": \"2026-11-27T00:00:00Z\"}, \"filters\": [{\"field\": \"device_id\", \"values\": [\"{{device_id}}\"]}, {\"field\": \"magnitude\", \"values\": [\"electricityfacility\"]}], \"aggregation\": {\"operations\": \"sum\", \"interval_minutes\": 1440, \"group_by\": \"device_id\"}, \"export_format\": \"json\"}"
+        }
+      }
+    },
+    {
+      "name": "ready",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3002/ready"
+      }
+    },
+    {
+      "name": "features",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3002/features"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "device_id",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  acquisition-service:
+    build: ../acquisition-service
+    environment:
+      MONGO_URI: mongodb://mongo:27017/sod
+      KUNNA_TOKEN: ${KUNNA_TOKEN:-}
+      DEVICE_ID: ${DEVICE_ID:-}
+      NODE_USE_SYSTEM_CA: "1"
+    depends_on:
+      mongo: {condition: service_healthy}
+    ports: ["127.0.0.1:3001:3001"]
+  prediction-service:
+    build: ../prediction-service
+    environment:
+      MONGO_URI: mongodb://mongo:27017/sod
+    depends_on:
+      mongo: {condition: service_healthy}
+    ports: ["127.0.0.1:3002:3002"]
+  orchestrator-service:
+    build: .
+    environment:
+      FRONTEND_ORIGIN: http://localhost:${PORT_FRONTEND:-80}
+      ACQUIRE_URL: http://acquisition-service:3001
+      PREDICT_URL: http://prediction-service:3002
+    depends_on: [acquisition-service, prediction-service]
+    ports: ["127.0.0.1:8080:8080"]
+  frontend:
+    build: ../frontend
+    depends_on: [orchestrator-service]
+    ports: ["127.0.0.1:${PORT_FRONTEND:-80}:80"]
+volumes:
+  mongo_data: {}
