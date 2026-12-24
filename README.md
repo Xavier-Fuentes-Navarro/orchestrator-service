@@ -8,6 +8,27 @@ Los repositorios públicos excluyen los CSV, el modelo y los informes con observ
 - Con el paquete privado original, ejecuta desde orchestrator-service `python3 preparar-modelo.py /ruta/SOD-4.zip` (en Windows, `py preparar-modelo.py C:\ruta\SOD-4.zip`). Se comprueban los destinos y se conservan las versiones locales que difieran.
 - Con los CSV originales, entrena el modelo según el apartado de datos. Crea la carpeta acquisition-service/model antes de copiar el informe.
 
+## Predicción con datos reales de Kunna
+
+Después de preparar el modelo, abre una terminal en `orchestrator-service`. Si ya tienes un archivo `.env`, conserva sus valores. Para crear uno nuevo:
+
+```bash
+cp -n .env.example .env
+chmod 600 .env
+nano .env
+```
+
+En `KUNNA_TOKEN` pega el valor completo de TOKEN del material autorizado del Sprint 3, en una sola línea, sin espacios. El contador de la práctica figura en `Datos/contador.txt` del Sprint 1. Comprueba que `DEVICE_ID` coincide. Mantén el token fuera de Git y de las imágenes.
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Con el puerto de la plantilla, abre http://localhost:8090 y pulsa **Predecir**. Al construir la imagen de adquisición, Docker descarga y verifica el certificado intermedio de Sectigo. El equipo necesita acceso a Internet durante la construcción. No hace falta instalar certificados a mano.
+
+Para verificar la última ejecución del botón, abre http://localhost:8080/history y busca el registro nuevo con `inputMode` igual a `kunna`. Su `dataId` debe coincidir con el `id` de la muestra de http://localhost:3001/measurements. Comprueba allí las tres fechas y los consumos en kWh. Sin token la petición predeterminada utiliza una muestra local.
+
 ## Despliegue
 
 Desde orchestrator-service ejecuta `docker compose up --build` y abre http://127.0.0.1 cuando el predictor esté listo. Para cambiar el puerto web usa PORT_FRONTEND=8090 en .env. Para detener ejecuta `docker compose down`.
